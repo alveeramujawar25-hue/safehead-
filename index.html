@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeHead — Safety Assistant</title>
+<style>
+:root{--bg:#f4f7f5;--panel:#fff;--ink:#17231d;--muted:#647169;--brand:#1e6b4b;--brand2:#b7dc55;--danger:#c53b3b;--line:#dce5df;--shadow:0 14px 40px #17332812}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef5f0,#f9faf8);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:255px;background:#13241c;color:#eef7f0;padding:20px 15px;position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column}.logo{font-size:25px;font-weight:900;padding:8px 10px 24px}.logo span{color:var(--brand2)}.nav button{width:100%;border:0;background:transparent;color:#b9c9c0;text-align:left;padding:12px;border-radius:10px;margin:2px 0;font-weight:700}.nav button:hover,.nav button.active{background:#214233;color:white}.bottom{margin-top:auto}.main{margin-left:255px;width:calc(100% - 255px);padding:24px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.hamb{display:none}.user{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:12px}.hero{background:#183d2e;color:white;border-radius:22px;padding:28px;display:flex;justify-content:space-between;gap:25px;box-shadow:var(--shadow)}.hero h1{font-size:34px;margin:0 0 8px}.hero p{color:#d7e8de;max-width:700px}.hero .sos{background:#d84b4b;color:white;border:0;border-radius:13px;padding:14px 18px;font-weight:900;min-width:150px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.site{min-height:145px;cursor:pointer;transition:.2s}.site:hover{transform:translateY(-3px)}.icon{font-size:31px}.site h3{margin:8px 0 4px}.muted{color:var(--muted);font-size:13px}.section{display:none}.section.active{display:block}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.chat{height:420px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;padding:8px}.msg{max-width:82%;padding:11px 13px;border-radius:13px;margin:8px 0;white-space:pre-wrap}.bot{background:#edf5ef}.me{background:#dcefdc;margin-left:auto}.chatbar{display:flex;gap:8px}.chatbar input{flex:1;padding:12px;border:1px solid var(--line);border-radius:12px}.primary{background:var(--brand);color:#fff;border:0;padding:12px 15px;border-radius:11px;font-weight:800}.outline{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:10px}.danger{background:var(--danger);color:white;border:0;padding:12px 15px;border-radius:11px;font-weight:900}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.form{max-width:520px}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;background:white}.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,rgba(183,220,85,.18),transparent 24%),radial-gradient(circle at 85% 85%,rgba(30,107,75,.12),transparent 28%),#f3f7f4}.login-shell{width:min(980px,100%);min-height:580px;display:grid;grid-template-columns:1.05fr .95fr;background:white;border:1px solid rgba(25,79,57,.10);border-radius:28px;overflow:hidden;box-shadow:0 24px 70px rgba(23,50,40,.16)}.login-brand{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:46px;background:linear-gradient(145deg,#183d2e,#10291f);color:white;overflow:hidden}.login-brand:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(183,220,85,.22);border-radius:50%;right:-170px;bottom:-120px;box-shadow:0 0 0 55px rgba(183,220,85,.035),0 0 0 110px rgba(183,220,85,.025)}.login-brand .logo{position:relative;z-index:1;color:white;padding:0;font-size:24px;letter-spacing:1.5px}.login-brand .brand-copy{position:relative;z-index:1;max-width:390px}.login-brand h2{font-size:42px;line-height:1.08;margin:0 0 18px;letter-spacing:-1.5px}.login-brand p{color:#cfddd5;line-height:1.65;margin:0}.brand-badge{position:relative;z-index:1;width:max-content;padding:9px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.06);color:#dfe9e3;font-size:12px;font-weight:800;letter-spacing:.3px}.loginbox{width:100%;min-height:580px;display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0;padding:54px;box-shadow:none}.loginbox h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.6px}.loginbox>.muted{margin:0 0 28px}.loginbox label{display:block;margin:0 0 7px;color:#34453d;font-size:13px;font-weight:800}.loginbox #loginForm>input,.loginbox #registerForm>input,.loginbox #registerForm>select{width:100%;height:48px;padding:0 14px;border:1px solid #d6e0da;border-radius:11px;margin:0 0 16px;background:#fff;color:var(--ink);outline:none;transition:.18s}.loginbox #loginForm>input:focus,.loginbox #registerForm>input:focus,.loginbox #registerForm>select:focus{border-color:#6da58c;box-shadow:0 0 0 4px rgba(30,107,75,.09)}.password-wrap{position:relative;margin-bottom:16px}.password-wrap input{width:100%!important;height:48px!important;margin:0!important;padding:0 44px 0 14px!important}.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#65766d;padding:7px;border-radius:7px}.loginbox .primary{height:48px;border-radius:11px;font-size:15px}.loginbox .account-switch{margin:21px 0 0!important;text-align:center}.loginbox .account-switch .outline{border:0;background:transparent;color:var(--brand);padding:4px;font-weight:900}.loginbox .account-switch .outline:hover{text-decoration:underline}.toast{position:fixed;right:20px;bottom:20px;background:#17231d;color:white;padding:13px 17px;border-radius:12px;display:none;z-index:99}.modal{position:fixed;inset:0;background:#07150e99;display:none;place-items:center;z-index:80;padding:20px}.modalbox{background:white;border-radius:18px;padding:25px;max-width:520px;width:100%}.close{float:right;border:0;background:#eef2ef;border-radius:8px;padding:5px 9px}@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0;width:100%;padding:15px}.hamb{display:block;border:0;background:white;border-radius:10px;padding:9px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.hero{flex-direction:column}.login-shell{grid-template-columns:1fr;max-width:520px}.login-brand{min-height:210px;padding:30px}.login-brand h2{font-size:34px}.login-brand p{display:none}.loginbox{min-height:auto;padding:38px}.brand-badge{display:none}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:27px}.login{padding:12px}.login-shell{border-radius:20px}.login-brand{min-height:175px;padding:24px}.login-brand h2{font-size:28px;margin:0}.loginbox{padding:28px 24px}.loginbox h1{font-size:26px}}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+  .stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .stat-label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .stat-value{font-size:30px;font-weight:900;letter-spacing:-1px;margin-top:8px}
+  .stat-card.critical .stat-value{color:var(--danger)}
+  @media(max-width:850px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.stats-grid{gap:9px}.stat-card{padding:14px}.stat-value{font-size:25px}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="login-shell">
+    <aside class="login-brand">
+      <div class="logo">SAFE<span>HEAD</span></div>
+      <div class="brand-copy">
+        <h2>Safety starts with knowing what to do.</h2>
+        <p>Practical, offline-ready guidance for riders and workers when every decision matters.</p>
+      </div>
+      <div class="brand-badge">● &nbsp; Offline safety assistant</div>
+    </aside>
+    <main class="loginbox">
+      <div id="loginForm">
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to continue to your safety dashboard.</p>
+        <label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <label for="password">Password</label>
+        <div class="password-wrap"><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="password-toggle" onclick="togglePassword('password',this)" aria-label="Show password">◉</button></div>
+        <button class="primary" style="width:100%" onclick="signIn()">Sign in</button>
+        <p class="muted account-switch">New to SafeHead? <button class="outline" onclick="showRegister()">Create account</button></p>
+      </div>
+      <div id="registerForm" style="display:none">
+        <h1>Create your account</h1>
+        <p class="muted">Set up your role and safety workspace.</p>
+        <label for="rname">Full name</label><input id="rname" placeholder="Your name" autocomplete="name">
+        <label for="remail">Email address</label><input id="remail" type="email" placeholder="you@example.com" autocomplete="email">
+        <label for="rpass">Password</label>
+        <div class="password-wrap"><input id="rpass" type="password" placeholder="Minimum 6 characters" autocomplete="new-password"><button type="button" class="password-toggle" onclick="togglePassword('rpass',this)" aria-label="Show password">◉</button></div>
+        <label for="role">Role</label><select id="role"><option>Worker</option><option>Supervisor</option><option>Rider</option></select>
+        <button class="primary" style="width:100%" onclick="register()">Create account</button>
+        <p class="muted account-switch"><button class="outline" onclick="showLogin()">← Back to sign in</button></p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="app" class="app" style="display:none">
+<aside class="sidebar" id="sidebar">
+  <div class="logo">SAFE<span>HEAD</span><div class="muted" style="color:#9fb5a9;font-size:11px;margin-top:3px">SMART SAFETY ASSISTANT</div></div>
+  <nav class="nav">
+    <button onclick="go('dashboard')">⌂ &nbsp; Dashboard</button>
+    <button onclick="go('ai')">✦ &nbsp; Safety AI</button>
+    <button onclick="go('rider')">🏍 &nbsp; Rider Safety</button>
+    <button onclick="go('industrial')">🏭 &nbsp; Industrial Safety</button>
+    <button onclick="go('construction')">🏗 &nbsp; Construction Safety</button>
+    <button onclick="go('mining')">⛏ &nbsp; Mining Safety</button>
+    <button onclick="go('incidents')">▣ &nbsp; Incidents</button>
+    <button onclick="go('contacts')">☎ &nbsp; Emergency Contacts</button>
+  </nav>
+  <div class="bottom"><button class="nav" style="border:0;background:#6d2525;color:white;width:100%;padding:12px;border-radius:10px;font-weight:900" onclick="sos()">🚨 SOS EMERGENCY</button><button onclick="logout()" class="nav" style="margin-top:8px">⇥ &nbsp; Log out</button></div>
+</aside>
+<main class="main">
+  <div class="top"><button class="hamb" onclick="toggleSide()">☰</button><div><b id="welcome">Welcome</b><div class="muted">Your safety dashboard</div></div><div class="user" id="userBadge">Worker</div></div>
+
+  <section id="dashboard" class="section active">
+    <div class="hero"><div><h1>Stay alert. Stay safe.</h1><p>SafeHead gives quick, practical safety guidance for riders, industrial workers, construction workers and mining workers — including essential offline guidance.</p><div class="row"><button class="primary" onclick="go('ai')">Ask Safety AI</button><button class="outline" onclick="speak('Welcome to SafeHead. Choose a safety area or ask the Safety AI a question.')">🔊 Hear overview</button></div></div><button class="sos" onclick="sos()">🚨 SEND SOS</button></div>
+    <div class="stats-grid" aria-label="Safety overview">
+      <div class="stat-card"><div class="stat-label">Incidents reported</div><div class="stat-value" id="statIncidents">—</div></div>
+      <div class="stat-card critical"><div class="stat-label">Critical incidents</div><div class="stat-value" id="statCritical">—</div></div>
+      <div class="stat-card"><div class="stat-label">Emergency contacts</div><div class="stat-value" id="statContacts">—</div></div>
+      <div class="stat-card"><div class="stat-label">SOS events</div><div class="stat-value" id="statSOS">—</div></div>
+    </div>
+    <h2>Safety areas</h2>
+    <div class="grid">
+      <div class="card site" onclick="go('rider')"><div class="icon">🏍️</div><h3>Rider Safety</h3><div class="muted">Road, helmet, crash and emergency guidance.</div></div>
+      <div class="card site" onclick="go('industrial')"><div class="icon">🏭</div><h3>Industrial Safety</h3><div class="muted">Machinery, electrical, chemical and PPE guidance.</div></div>
+      <div class="card site" onclick="go('construction')"><div class="icon">🏗️</div><h3>Construction Safety</h3><div class="muted">Height, scaffolding, excavation and equipment.</div></div>
+      <div class="card site" onclick="go('mining')"><div class="icon">⛏️</div><h3>Mining Safety</h3><div class="muted">Gas, oxygen, dust, ground and underground risks.</div></div>
+    </div>
+    <div class="two"><div class="card"><h3>Quick safety check</h3><p class="muted">Describe the hazard and SafeHead will provide offline guidance.</p><div class="chatbar"><input id="quick" placeholder="e.g. I smell gas in a mine"><button class="primary" onclick="quickAsk()">Ask</button></div></div><div class="card"><h3>Important</h3><p class="muted">For immediate danger, move to a safe location, alert people nearby and follow your site's emergency procedure. Contact emergency services when required.</p></div></div>
+  </section>
+
+  <section id="ai" class="section"><div class="card chat"><div><h2 style="margin-top:0">✦ SafeHead Safety AI</h2><div class="muted">Offline safety knowledge assistant</div></div><div class="messages" id="messages"><div class="msg bot">Hello. I’m SafeHead. Tell me what safety situation you are facing.</div></div><div class="chatbar"><input id="question" placeholder="Ask about a hazard, PPE, accident, fire, gas, machinery..."><button class="primary" onclick="ask()">Ask</button><button class="outline" onclick="speakLast()">🔊</button></div></div></section>
+
+  <section id="rider" class="section"></section>
+  <section id="industrial" class="section"></section>
+  <section id="construction" class="section"></section>
+  <section id="mining" class="section"></section>
+
+  <section id="incidents" class="section"><div class="card"><h2>Incident Log</h2><p class="muted">Record and review incidents saved to your account.</p><div class="form"><input id="ihazard" placeholder="Hazard / incident"><select id="iseverity"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select><textarea id="idetails" placeholder="Details"></textarea><button class="primary" onclick="addIncident()">Save incident</button></div><div id="incidentList"></div></div></section>
+
+  <section id="contacts" class="section"><div class="card"><h2>Emergency Contacts</h2><p class="muted">Contacts are stored in your local account database.</p><div class="form"><input id="cname" placeholder="Contact name"><input id="cphone" placeholder="Phone number"><input id="crel" placeholder="Relationship / role"><button class="primary" onclick="addContact()">Add contact</button></div><div id="contactList"></div></div></section>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="sosModal"><div class="modalbox"><button class="close" onclick="closeSOS()">×</button><h2>🚨 Emergency SOS</h2><p>Choose an emergency situation. SafeHead will save the event locally and can display your emergency contacts.</p><select id="sosType" class="form" style="max-width:none"><option>Accident / injury</option><option>Fire</option><option>Gas / toxic exposure</option><option>Machinery emergency</option><option>Other emergency</option></select><textarea id="sosDetails" placeholder="Brief details" style="width:100%;margin:12px 0;padding:12px;border:1px solid #ddd;border-radius:10px"></textarea><button class="danger" onclick="confirmSOS()">CONFIRM SOS</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let currentUser=null, authToken=localStorage.getItem("safehead_token"), lastAnswer="";
+async function api(path,options={}){const headers={"Content-Type":"application/json",...(authToken?{Authorization:"Bearer "+authToken}:{})};const response=await fetch(path,{...options,headers:{...headers,...options.headers}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Request failed");return data}
+const areas={
+rider:{title:"🏍️ Rider Safety",intro:"Road safety guidance for riders and delivery riders.",tips:["Wear an approved helmet and fasten it correctly.","Do not use a phone while riding.","Maintain safe speed and following distance.","Use lights/reflective equipment in low visibility.","After a crash, move away from traffic if it is safe and call for help."],questions:["What should I do after a minor crash?","How can I ride safely in rain?","What should I carry for emergencies?"]},
+industrial:{title:"🏭 Industrial Safety",intro:"Guidance for factory and industrial environments.",tips:["Follow site procedures and lockout/tagout requirements where applicable.","Use PPE required for the task.","Never bypass machine guards or safety interlocks.","Treat unknown chemicals as hazardous until identified.","Report unsafe equipment and near misses to the responsible supervisor."],questions:["What PPE should I use near machinery?","What should I do if I see exposed wiring?","What should I do after a chemical spill?"]},
+construction:{title:"🏗️ Construction Safety",intro:"Guidance for construction sites and field work.",tips:["Use fall protection when required by the site and task.","Inspect ladders, scaffolds and access equipment before use.","Keep clear of suspended loads and equipment swing zones.","Use appropriate eye, head, hearing and foot protection.","Secure tools and materials to reduce falling-object hazards."],questions:["What should I check before using a ladder?","What should I do near an excavation?","How do I reduce falling-object risk?"]},
+mining:{title:"⛏️ Mining Safety",intro:"Guidance for mining and underground work.",tips:["Follow the mine's gas monitoring, ventilation and evacuation procedures.","Never enter an area restricted by the site or emergency team.","Use required respiratory, head, eye and other PPE.","Treat loss of ventilation or unknown gas readings as an emergency.","Know your designated escape route and muster point."],questions:["What should I do if I smell gas?","What if ventilation stops?","What should I do during a mine evacuation?"]}
+};
+function showToast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
+function speak(t){if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}}
+function showLogin(){$("loginForm").style.display="block";$("registerForm").style.display="none"}
+function showRegister(){$("loginForm").style.display="none";$("registerForm").style.display="block"}
+function togglePassword(id,button){let input=$(id),show=input.type==="password";input.type=show?"text":"password";button.textContent=show?"○":"◉";button.setAttribute("aria-label",show?"Hide password":"Show password")}
+async function register(){let name=$("rname").value.trim(),email=$("remail").value.trim().toLowerCase();let pass=$("rpass").value,role=$("role").value;if(!name||!email||pass.length<6)return showToast("Enter a name, valid email and password of at least 6 characters");try{let data=await api("/api/auth/register",{method:"POST",body:JSON.stringify({name,email,password:pass,role})});authToken=data.token;localStorage.setItem("safehead_token",authToken);currentUser=data.user;start()}catch(error){showToast(error.message)}}
+async function signIn(){let email=$("email").value.trim().toLowerCase(),pass=$("password").value;if(!email||!pass)return showToast("Enter your email and password");try{let data=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email,password:pass})});authToken=data.token;localStorage.setItem("safehead_token",authToken);currentUser=data.user;start()}catch(error){showToast(error.message)}}
+async function start(){if(!currentUser)return;$("login").style.display="none";$("app").style.display="flex";$("welcome").textContent="Welcome, "+currentUser.name;$("userBadge").textContent=currentUser.role;renderAreas();await Promise.all([renderContacts(),renderIncidents(),renderDashboardStats()]);speak("Welcome to SafeHead. Your safety dashboard is ready.")}
+async function logout(){try{await api("/api/auth/logout",{method:"POST"})}catch(error){showToast("Could not revoke session: "+error.message)}finally{localStorage.removeItem("safehead_token");authToken=null;currentUser=null;location.reload()}}
+function toggleSide(){$("sidebar").classList.toggle("open")}
+function go(id){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(["rider","industrial","construction","mining"].includes(id)){let a=areas[id];speak(a.title+". "+a.intro)}else speak(({dashboard:"SafeHead dashboard.",ai:"Safety AI assistant.",incidents:"Incident log.",contacts:"Emergency contacts."}[id]||"SafeHead"));$("sidebar").classList.remove("open")}
+function renderAreas(){for(let id in areas){let a=areas[id];$(id).innerHTML=`<div class="card"><h2>${a.title}</h2><p class="muted">${a.intro}</p><h3>Essential guidance</h3><ul>${a.tips.map(x=>"<li>"+x+"</li>").join("")}</ul><h3>Ask SafeHead</h3><div class="row">${a.questions.map(q=>`<button class="outline" onclick='askText(${JSON.stringify(q)})'>${q}</button>`).join("")}</div></div>`}}
+function addMsg(text,who="bot"){let d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;if(who==="bot")lastAnswer=text}
+function safetyAnswer(q){let s=q.toLowerCase();if(/gas|smell|fume|toxic/.test(s))return"Treat an unknown gas or toxic exposure as an emergency. Move to fresh air if it is safe, warn people nearby, avoid ignition sources, do not enter a suspected contaminated area, and follow your site's emergency/evacuation procedure. Seek emergency medical help for exposure symptoms.";if(/fire|smoke|burn/.test(s))return"Raise the alarm and follow the site's fire procedure. If the fire is small and you are trained and it is safe to do so, use the correct extinguisher. Otherwise evacuate using the designated route and go to the muster point. Do not re-enter until authorized.";if(/electric|wire|shock|socket/.test(s))return"Do not touch exposed or damaged electrical equipment. Keep others away, isolate power only if you are authorized and it is safe, and report it to the responsible electrical/site team. If someone is receiving a shock, do not touch them until the electrical source is safely isolated.";if(/machine|machinery|guard|equipment/.test(s))return"Stop and keep clear of moving machinery. Do not bypass guards or safety interlocks. Follow the site's isolation/lockout procedure where applicable and notify the responsible supervisor or maintenance team.";if(/helmet|ppe|protective/.test(s))return"Use the PPE required by the task and site risk assessment. Inspect it before use, make sure it fits correctly, and replace damaged PPE. PPE is the last line of defense and does not replace safer work procedures.";if(/crash|accident|injury|hurt/.test(s))return"Prioritize immediate safety. Move away from traffic, machinery or other hazards if you can do so safely, alert nearby people, call the appropriate emergency service when needed, and do not move an injured person unless remaining there presents a greater danger.";if(/ladder|height|scaffold|fall/.test(s))return"Do not work at height without the required site controls. Inspect access equipment, use the required fall-protection system, maintain stable footing, and keep the area below controlled. Stop if conditions are unsafe.";if(/mine|mining|ventilation|underground|oxygen/.test(s))return"Follow your mine's ventilation, gas-monitoring and evacuation procedures. If ventilation fails, oxygen is uncertain, or an alarm activates, leave the affected area using the designated escape route and report to the muster point.";return"First identify the hazard, keep yourself and others away from immediate danger, follow the approved site procedure, use the required PPE, and notify the responsible supervisor or emergency team. If there is immediate danger, prioritize evacuation and emergency assistance."}
+function ask(){let q=$("question").value.trim();if(q)askText(q)}
+function askText(q){go("ai");addMsg(q,"me");let a=safetyAnswer(q);setTimeout(()=>{addMsg(a);speak(a)},250)}
+function quickAsk(){let q=$("quick").value.trim();if(q)askText(q)}
+function speakLast(){if(lastAnswer)speak(lastAnswer)}
+function sos(){$("sosModal").style.display="grid";speak("Emergency SOS. Select the emergency type and confirm if you need assistance.")}
+function closeSOS(){$("sosModal").style.display="none"}
+async function confirmSOS(){let type=$("sosType").value,details=$("sosDetails").value;try{await api("/api/sos",{method:"POST",body:JSON.stringify({emergency_type:type,details})});await api("/api/incidents",{method:"POST",body:JSON.stringify({hazard:"SOS: "+type,severity:"Critical",details})});closeSOS();await Promise.all([renderIncidents(),renderDashboardStats()]);showToast("SOS event recorded. Contact emergency services immediately if in danger.")}catch(error){showToast(error.message)}}
+async function addIncident(){let h=$("ihazard").value.trim();if(!h)return showToast("Enter the hazard or incident");try{await api("/api/incidents",{method:"POST",body:JSON.stringify({hazard:h,severity:$("iseverity").value,details:$("idetails").value.trim()})});$("ihazard").value="";$("idetails").value="";await Promise.all([renderIncidents(),renderDashboardStats()]);showToast("Incident recorded") }catch(error){showToast(error.message)}}
+async function renderIncidents(){try{let data=await api("/api/incidents");$("incidentList").innerHTML=data.items.length?data.items.map(x=>`<div class="card" style="margin-top:10px"><b>${escapeHtml(x.hazard)}</b> <span class="muted">• ${escapeHtml(x.severity)}</span><p class="muted">${escapeHtml(x.details||"")}<br>${escapeHtml(x.created_at)}</p></div>`).join(""):"<p class='muted'>No incidents recorded.</p>"}catch(error){showToast(error.message)}}
+async function addContact(){let n=$("cname").value.trim(),p=$("cphone").value.trim(),r=$("crel").value.trim();if(!n||!p)return showToast("Enter name and phone");try{await api("/api/contacts",{method:"POST",body:JSON.stringify({name:n,phone:p,relationship:r})});$("cname").value=$("cphone").value=$("crel").value="";await Promise.all([renderContacts(),renderDashboardStats()]);showToast("Emergency contact added") }catch(error){showToast(error.message)}}
+async function renderContacts(){try{let data=await api("/api/contacts");$("contactList").innerHTML=data.items.length?data.items.map(x=>`<div class="card" style="margin-top:10px"><b>${escapeHtml(x.name)}</b><br>${escapeHtml(x.phone)} <span class="muted">${escapeHtml(x.relationship||"")}</span></div>`).join(""):"<p class='muted'>No emergency contacts added.</p>"}catch(error){showToast(error.message)}}
+function escapeHtml(value){let div=document.createElement("div");div.textContent=String(value);return div.innerHTML}
+async function renderDashboardStats(){try{let data=await api("/api/dashboard");$("statIncidents").textContent=data.incident_count;$("statCritical").textContent=data.critical_count;$("statContacts").textContent=data.contact_count;$("statSOS").textContent=data.sos_count}catch(error){showToast("Could not load dashboard: "+error.message)}}
+async function restoreSession(){if(!authToken)return;try{let data=await api("/api/me");currentUser=data.user;start()}catch(error){localStorage.removeItem("safehead_token");authToken=null}}
+restoreSession();
+</script>
+</body></html>

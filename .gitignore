@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+safehead.db
+safehead.db-shm
+safehead.db-wal

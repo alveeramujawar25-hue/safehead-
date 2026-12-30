@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: safehead
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /health
+    autoDeploy: true
